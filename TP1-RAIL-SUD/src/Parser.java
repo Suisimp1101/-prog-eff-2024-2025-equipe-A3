@@ -5,8 +5,8 @@ import java.io.IOException;
 
 public class Parser {
 
-    private final int n;
-    private final int k;
+    private int n;
+    private int k;
     private Rail[] rails;
 
     public Parser(String fic){
@@ -19,6 +19,7 @@ public class Parser {
                 for(int i=0;i<k;i++){
                     rails[i] = convertStringToRail(bufferedReader.readLine(),i);
                 }
+                quickSort(rails, 0, k);
         } catch (IOException e) {
             System.out.println("Error reading file: " + e.getMessage());
         }
@@ -46,7 +47,7 @@ public class Parser {
         return new Rail(num, distance, prix);
     }
 
-    private void quickSort(int rails[], int begin, int end) {
+    private void quickSort(Rail rails[], int begin, int end) {
         if (begin < end) {
             int partitionIndex = partition(rails, begin, end);
 
@@ -55,7 +56,7 @@ public class Parser {
         }
     }
 
-    private int partition(int rails[], int begin, int end) {
+    private int partition(Rail rails[], int begin, int end) {
         int pivot = rails[end].getDistance();
         int i = (begin-1);
 
@@ -63,15 +64,15 @@ public class Parser {
             if (rails[j].getDistance() <= pivot) {
                 i++;
 
-                int swapTemp = rails[i].getDistance();
-                rails[i].getDistance() = rails[j].getDistance();
-                rails[j].getDistance() = swapTemp;
+                Rail swapTemp = rails[i];
+                rails[i] = rails[j];
+                rails[j] = swapTemp;
             }
         }
 
-        int swapTemp = rails[i+1].getDistance();
-        rails[i+1].getDistance() = rails[end].getDistance();
-        rails[end].getDistance() = swapTemp;
+        Rail swapTemp = rails[i+1];
+        rails[i+1] = rails[end];
+        rails[end] = swapTemp;
 
         return i+1;
     }
