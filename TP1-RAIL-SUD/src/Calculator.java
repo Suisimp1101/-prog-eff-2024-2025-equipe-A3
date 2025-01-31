@@ -10,8 +10,8 @@ public class Calculator {
         Arrays.fill(cheapest, -1);
         int index = 0;
         //int maxDistRail = rails[rails.length-1].distance;
-        if(rails[index].distance == 1){
-            cheapest[index] = rails[index].prix;
+        if(rails[index].getDistance() == 1){
+            cheapest[index] = rails[index].getPrix();
             index++;
         }
         for (int i = 1; i < n; i++){
@@ -27,8 +27,8 @@ public class Calculator {
                 leftIndex++;
                 rightIndex--;
             }
-            if(index < k && rails[index].distance == i+1){
-                cheapest[i] = min(minCurrPrice,rails[index].prix);
+            if(index < k && rails[index].getDistance() == i+1){
+                cheapest[i] = min(minCurrPrice,rails[index].getPrix());
                 index++;
             } else {
                 if (minCurrPrice == Integer.MAX_VALUE){
