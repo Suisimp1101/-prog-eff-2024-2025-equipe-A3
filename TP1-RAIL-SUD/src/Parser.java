@@ -4,9 +4,9 @@ import java.io.FileReader;
 import java.io.IOException;
 
 public class Parser {
-    int n;
-    int k;
-    Rail[] rails;
+    private int n;
+    private int k;
+    private Rail[] rails;
     public Parser(String fic){
         String filePath = fic;
         try (FileReader fileReader = new FileReader(filePath);
@@ -30,5 +30,14 @@ public class Parser {
         int distance = Integer.parseInt(line.substring(0,i));
         int prix = Integer.parseInt(line.substring(i+1,line.length()));
         return new Rail(num, distance, prix);
+    }
+    public int getN() {
+        return n;
+    }
+    public int getK() {
+        return k;
+    }
+    public Rail[] getRails() {
+        return rails;
     }
 }
