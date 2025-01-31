@@ -4,9 +4,11 @@ import java.io.FileReader;
 import java.io.IOException;
 
 public class Parser {
-    private int n;
-    private int k;
+
+    private final int n;
+    private final int k;
     private Rail[] rails;
+
     public Parser(String fic){
         String filePath = fic;
         try (FileReader fileReader = new FileReader(filePath);
@@ -22,22 +24,55 @@ public class Parser {
         }
     }
 
-    public Rail convertStringToRail(String line,int num){
+    public int getK() {
+        return k;
+    }
+
+    public int getN() {
+        return n;
+    }
+
+    public Rail[] getRails() {
+        return rails;
+    }
+
+    private Rail convertStringToRail(String line, int num){
         int i = 0;
         while(line.charAt(i)!=' '){
             i++; //Sert à trouver l'espace
         }
         int distance = Integer.parseInt(line.substring(0,i));
-        int prix = Integer.parseInt(line.substring(i+1,line.length()));
+        int prix = Integer.parseInt(line.substring(line.length()-i));
         return new Rail(num, distance, prix);
     }
-    public int getN() {
-        return n;
+
+    private void quickSort(int rails[], int begin, int end) {
+        if (begin < end) {
+            int partitionIndex = partition(rails, begin, end);
+
+            quickSort(rails, begin, partitionIndex-1);
+            quickSort(rails, partitionIndex+1, end);
+        }
     }
-    public int getK() {
-        return k;
-    }
-    public Rail[] getRails() {
-        return rails;
+
+    private int partition(int rails[], int begin, int end) {
+        int pivot = rails[end].getDistance();
+        int i = (begin-1);
+
+        for (int j = begin; j < end; j++) {
+            if (rails[j].getDistance() <= pivot) {
+                i++;
+
+                int swapTemp = rails[i].getDistance();
+                rails[i].getDistance() = rails[j].getDistance();
+                rails[j].getDistance() = swapTemp;
+            }
+        }
+
+        int swapTemp = rails[i+1].getDistance();
+        rails[i+1].getDistance() = rails[end].getDistance();
+        rails[end].getDistance() = swapTemp;
+
+        return i+1;
     }
 }
