@@ -43,7 +43,7 @@ public class Parser {
             i++; //Sert à trouver l'espace
         }
         int distance = Integer.parseInt(line.substring(0,i));
-        int prix = Integer.parseInt(line.substring(line.length()-i));
+        int prix = Integer.parseInt(line.substring(i+1));
         return new Rail(num, distance, prix);
     }
 
@@ -57,10 +57,10 @@ public class Parser {
     }
 
     private int partition(Rail rails[], int begin, int end) {
-        int pivot = rails[end].getDistance();
+        int pivot = rails[end-1].getDistance();
         int i = (begin-1);
 
-        for (int j = begin; j < end; j++) {
+        for (int j = begin; j < end-1; j++) {
             if (rails[j].getDistance() <= pivot) {
                 i++;
 
@@ -71,8 +71,8 @@ public class Parser {
         }
 
         Rail swapTemp = rails[i+1];
-        rails[i+1] = rails[end];
-        rails[end] = swapTemp;
+        rails[i+1] = rails[end-1];
+        rails[end-1] = swapTemp;
 
         return i+1;
     }
