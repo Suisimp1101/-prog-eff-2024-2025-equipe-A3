@@ -2,12 +2,13 @@ package src;
 
 public class Main {
     public static void main(String[] args) {
-        String sample = "sample/sample01.in";
+        String sample = "sample/sample03.in";
         Parser parser = new Parser(sample);
         //afficher(parser);
         int[] result = Calculator.findCheapestPath(parser.getN(), parser.getK(), parser.getRails());
         // compléxité n carré pour cet algo
-        System.out.println(result[parser.getN()-1]); // affiche le resultat attendu ( -1 si il n'y en a pas )
+        Writer writer = new Writer(sample, result[parser.getN()-1]);
+        writer.write();
     }
         
     static void afficher(Parser parser){
