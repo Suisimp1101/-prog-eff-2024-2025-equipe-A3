@@ -9,10 +9,10 @@ public class Writer{
     public Writer(String path, int res){
         String sortie = path.substring(0,path.length()-2);
         this.path = sortie+"out";
-        if(res == -1){
-            this.res = "-";
-        }else{
-            this.res = Integer.toString(res);
+        if(res == -1) {
+            this.res = "-\n";
+        } else {
+            this.res = Integer.toString(res) + "\n";
         }
     }
 

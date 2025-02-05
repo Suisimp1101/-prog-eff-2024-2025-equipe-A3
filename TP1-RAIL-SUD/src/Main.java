@@ -2,7 +2,7 @@ package src;
 
 public class Main {
     public static void main(String[] args) {
-        String sample = "sample/sample03.in";
+        String sample = args[0];
         Parser parser = new Parser(sample);
         //afficher(parser);
         int[] result = Calculator.findCheapestPath(parser.getN(), parser.getK(), parser.getRails());
