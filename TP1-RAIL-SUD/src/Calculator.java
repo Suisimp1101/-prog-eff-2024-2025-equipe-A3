@@ -1,11 +1,9 @@
 package src;
 
-import java.util.Arrays;
-
 import static java.lang.Math.min;
 
 public class Calculator {
-    public static int[] findCheapestPath(int n , int k ,Rail[] rails){
+    /*public static int[] findCheapestPath(int n , int k ,Rail[] rails){
         int[] cheapest = new int[n];
         Arrays.fill(cheapest, -1); // on ecrit dans un tableau "vide" qu'on rempli petit a petit
         int index = 0;
@@ -35,6 +33,20 @@ public class Calculator {
                     cheapest[i] = -1;
                 } else {
                     cheapest[i] = minCurrPrice;
+                }
+            }
+        }
+        return cheapest;
+    }*/
+
+    public static int[] findCheapestPathButBetter(int n , int k , Rail[] rails){
+        int[] cheapest = new int[n+1];
+        cheapest[0] = 0;
+        for(int i = 1; i<(n+1) ; i++){
+            cheapest[i]=Integer.MAX_VALUE;
+            for(int j = 0 ; i<k ; i++){
+                if(j<=i){
+                    cheapest[i] = min( cheapest[i] ,  (cheapest[i-rails[j].getDistance()] + rails[j].getPrix()) );
                 }
             }
         }

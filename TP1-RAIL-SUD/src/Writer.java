@@ -9,7 +9,7 @@ public class Writer{
     public Writer(String path, int res){
         String sortie = path.substring(0,path.length()-2);
         this.path = sortie+"out";
-        if(res == -1) {
+        if(res == Integer.MAX_VALUE) {
             this.res = "-\n";
         } else {
             this.res = Integer.toString(res) + "\n";

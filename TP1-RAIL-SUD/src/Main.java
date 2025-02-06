@@ -5,9 +5,9 @@ public class Main {
         String sample = args[0];
         Parser parser = new Parser(sample);
         //afficher(parser);
-        int[] result = Calculator.findCheapestPath(parser.getN(), parser.getK(), parser.getRails());
+        int[] result = Calculator.findCheapestPathButBetter(parser.getN(), parser.getK(), parser.getRails());
         // compléxité n carré pour cet algo
-        Writer writer = new Writer(sample, result[parser.getN()-1]);
+        Writer writer = new Writer(sample, result[parser.getN()]);
         writer.write();
     }
         
