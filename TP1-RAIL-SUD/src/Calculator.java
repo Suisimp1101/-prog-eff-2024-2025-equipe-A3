@@ -44,9 +44,13 @@ public class Calculator {
         cheapest[0] = 0;
         for(int i = 1; i<(n+1) ; i++){
             cheapest[i]=Integer.MAX_VALUE;
-            for(int j = 0 ; i<k ; i++){
+            for(int j = 0 ; j<k ; j++){
                 if(rails[j].getDistance()<=i){
-                    cheapest[i] = min( cheapest[i] ,  (cheapest[i-rails[j].getDistance()] + rails[j].getPrix()) );
+                    if(cheapest[i-rails[j].getDistance()]==Integer.MAX_VALUE){
+                        cheapest[i] = min( cheapest[i] ,  rails[j].getPrix() );
+                    } else {
+                        cheapest[i] = min( cheapest[i] ,  (cheapest[i-rails[j].getDistance()] + rails[j].getPrix()) );
+                    }
                 }
             }
         }
