@@ -45,7 +45,7 @@ public class Calculator {
         for(int i = 1; i<(n+1) ; i++){
             cheapest[i]=Integer.MAX_VALUE;
             for(int j = 0 ; i<k ; i++){
-                if(j<=i){
+                if(rails[j].getDistance()<=i){
                     cheapest[i] = min( cheapest[i] ,  (cheapest[i-rails[j].getDistance()] + rails[j].getPrix()) );
                 }
             }

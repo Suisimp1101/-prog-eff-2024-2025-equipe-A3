@@ -4,7 +4,7 @@ public class Main {
     public static void main(String[] args) {
         String sample = args[0];
         Parser parser = new Parser(sample);
-        //afficher(parser);
+        afficher(parser);
         int[] result = Calculator.findCheapestPathButBetter(parser.getN(), parser.getK(), parser.getRails());
         // compléxité n carré pour cet algo
         Writer writer = new Writer(sample, result[parser.getN()]);
