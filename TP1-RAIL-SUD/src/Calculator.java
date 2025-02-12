@@ -40,16 +40,14 @@ public class Calculator {
     }*/
 
     public static int[] findCheapestPathButBetter(int n , int k , Rail[] rails){
-        int[] cheapest = new int[n+1];
-        cheapest[0] = 0;
-        for(int i = 1; i<(n+1) ; i++){
-            cheapest[i]=Integer.MAX_VALUE;
-            for(int j = 0 ; j<k ; j++){
-                if(rails[j].getDistance()<=i){
-                    if(cheapest[i-rails[j].getDistance()]==Integer.MAX_VALUE){
-                        cheapest[i] = min( cheapest[i] ,  rails[j].getPrix() );
-                    } else {
-                        cheapest[i] = min( cheapest[i] ,  (cheapest[i-rails[j].getDistance()] + rails[j].getPrix()) );
+        int[] cheapest = new int[n+1]; //Tableau qui associe un prix à une distance
+        cheapest[0] = 0; //Une distance 0 coûte 0
+        for(int i = 1; i<(n+1) ; i++){ //Pour chaque distance
+            cheapest[i]=Integer.MAX_VALUE; //Infaisable avec les rails disponibles
+            for(int j = 0 ; j<k ; j++){ //Pour chaque rail
+                if(rails[j].getDistance()<=i){ //On regarde si la distance recherchée est au moins aussi grande que le rail étudié
+                    if(cheapest[i-rails[j].getDistance()]!=Integer.MAX_VALUE){ //Si la distance recherché moins la taille du rail est une distance atteignable avec les rails disponibles
+                        cheapest[i] = min( cheapest[i] ,  (cheapest[i-rails[j].getDistance()] + rails[j].getPrix()) ); //On vérifie le prix optimal
                     }
                 }
             }
