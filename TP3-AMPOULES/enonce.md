@@ -36,7 +36,7 @@ Les instances du problème sont fournies dans des fichiers au format suivant :
   G, B}` représentant la couleur initiale des `l` lampes;
 
 - les `b` lignes suivantes décrivent les `b` boutons : chacune commence
-  par un entier `k` ((**1 ≤ `k` ≤ `l`**) correspondant au nombre
+  par un entier `k` (**1 ≤ `k` ≤ `l`**) correspondant au nombre
   d'ampoules contrôlées par le bouton, suivi de `k` entiers distincts
   correspondant aux numéros de ces `k` ampoules.
 
