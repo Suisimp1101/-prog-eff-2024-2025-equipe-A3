@@ -55,7 +55,7 @@ class Graphe {
         }
     }
     public void supprimerArete(Arete arete) {
-        aretes.remove(arete);
+        aretes.remove(arete.getLampe());
     }
     
     public Iterator<Sommet> sommetsVoisins(Sommet s) {
@@ -65,4 +65,33 @@ class Graphe {
         }
         return voisins.iterator();
     }
+
+    public List<Set<Integer>> parcoursProfondeur() {
+    Set<Integer> visités = new HashSet<>();
+    List<Set<Integer>> composantes = new ArrayList<>();
+    
+    for (Sommet s : sommets.values()) {
+        if (!visités.contains(s.getNumero())) {
+            Set<Integer> composante = new HashSet<>();
+            Deque<Sommet> pile = new ArrayDeque<>();
+            pile.push(s);
+
+            while (!pile.isEmpty()) {
+                Sommet courant = pile.pop();
+                if (visités.add(courant.getNumero())) {
+                    composante.add(courant.getNumero());
+                    Iterator<Sommet> voisins = sommetsVoisins(courant);
+                    while (voisins.hasNext()) {
+                        Sommet voisin = voisins.next();
+                        if (!visités.contains(voisin.getNumero())) {
+                            pile.push(voisin);
+                        }
+                    }
+                }
+            }
+            composantes.add(composante);
+        }
+    }
+    return composantes;
+}
 }

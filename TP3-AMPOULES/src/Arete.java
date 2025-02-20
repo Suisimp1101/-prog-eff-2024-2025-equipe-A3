@@ -65,4 +65,8 @@ public class Arete{
     public String toString(){
         return ("Lampe : "+this.lampe+" | Couleur : "+this.couleur+" | Sommets : "+(this.extremites[0] != null ? this.extremites[0].getNumero() : "NULL")+", "+(this.extremites[1] != null ? this.extremites[1].getNumero() : "NULL"));
     }
+
+    public boolean isNull(){
+        return this.extremites[0]==null && this.extremites[1]==null;
+    }
 }
