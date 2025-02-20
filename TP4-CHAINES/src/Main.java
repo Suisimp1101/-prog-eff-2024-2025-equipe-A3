@@ -8,7 +8,7 @@ public class Main {
     }
 
     public static void affiche(Parser p){
-        System.out.println("AFFICHAGE PAR DEFAUT");
+        System.out.println(p.toString());
     }
 
 }
