@@ -1,42 +1,36 @@
+package src;
+
 import java.util.*;
 
 class Graphe {
 
     public Map<Integer, Sommet> sommets;
-    public Set<Arete> aretes;
+    public Map<Integer, Arete> aretes;
     
-    public Graphe(int maxSommets) {
-        sommets = new HashMap<>(maxSommets);
-        aretes = new HashSet<>();
+    public Graphe(int nbBoutons, int nbLampes, int[] couleurs) {
+        sommets = new HashMap<>(nbLampes);
+        aretes = new HashMap<>(nbLampes);
+        initAretes(nbLampes, couleurs);
+    }
+
+    private void initAretes(int nbLampes, int[] couleurs){
+        for(int i=1; i<=nbLampes;i++){
+            this.aretes.put(i, new Arete(i, couleurs[i-1],null));
+        }
     }
     
     public int nombreSommets() {
         return sommets.size();
     }
-    
-    public Iterator<Sommet> sommets() {
-        return sommets.values().iterator();
-    }
-    
     public int nombreAretes() {
         return aretes.size();
     }
     
-    public Iterator<Arete> aretes() {
-        return aretes.iterator();
-    }
-    
-    public Sommet sommet(int numero) {
+    public Sommet getSommet(int numero) {
         return sommets.get(numero);
     }
-    
-    public Arete arete(Sommet a, Sommet b) {
-        for (Arete ar : aretes) {
-            if (ar.autreSommet(b).equals(a)){
-                return ar;
-            }
-        }
-        return null;
+    public Arete getArete(int lampe){
+        return aretes.containsKey(lampe) ? aretes.get(lampe) : null ;
     }
     
     public Sommet insererSommet(int numero) {
@@ -47,33 +41,27 @@ class Graphe {
         }
         return sommets.get(numero);
     }
-    
-    public Arete insererArete(int lampe, Sommet a, Sommet b) {
-        if (a != null && b != null && !a.equals(b) && arete(a, b) == null) {
-            Arete ar = new Arete(lampe, a, b);
-            aretes.add(ar);
-            return ar;
-        }
-        return null;
+
+    public Arete insererArete(int lampe, Sommet s) {
+        this.aretes.get(lampe).ajouteSommet(s);
+        s.ajouteLampe(lampe);
+        return this.aretes.get(lampe);
     }
     
     public void supprimerSommet(Sommet sommet) {
         if (sommet != null) {
-            aretes.removeIf(ar -> ar.retire(sommet)==-1);
+            aretes.values().removeIf(ar -> ar.retire(sommet)==-1);
             sommets.remove(sommet.getNumero());
         }
     }
-    
     public void supprimerArete(Arete arete) {
         aretes.remove(arete);
     }
     
     public Iterator<Sommet> sommetsVoisins(Sommet s) {
         List<Sommet> voisins = new ArrayList<>();
-        for (Arete ar : aretes) {
-            if (ar.contient(s)) {
-                voisins.add(ar.autreSommet(s));
-            }
+        for (int l : s.getLampes()) {
+            voisins.add(this.aretes.get(l).autreSommet(s));
         }
         return voisins.iterator();
     }

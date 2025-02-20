@@ -1,3 +1,5 @@
+package src;
+
 public class Calculator {
 
     public Calculator(Parser p){
