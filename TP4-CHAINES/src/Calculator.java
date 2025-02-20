@@ -7,7 +7,7 @@ import java.util.Set;
 
 
 public class Calculator {
-    public String[] test (int n , Map<String,Integer> sous_chaines , String texte){
+    public static String[] findShortest (int n , Map<String,Integer> sous_chaines , String texte){
         int compteur = 0;
         int max = 0;
         int min = 0;
@@ -18,7 +18,7 @@ public class Calculator {
             Set<String> keySet = sous_chaines.keySet();
             for (Iterator<String> iterator = keySet.iterator(); iterator.hasNext();) {
                 String next = iterator.next();
-                if (i+next.length()<=texte.length()-1){
+                if (i+next.length()-1<=texte.length()-1){
                     if(next.equals(texte.substring(i,i+next.length()))){
                         if(sous_chaines.get(next)==-1){
                             compteur++;
@@ -39,11 +39,16 @@ public class Calculator {
                 }
             }
         }
-        String[] solution = {String.valueOf(tailleSolution),String.valueOf(indiceSolution),texte.substring(indiceSolution,indiceSolution+tailleSolution)};
+        String[] solution = {"","",""};
+        if(tailleSolution != Integer.MAX_VALUE){
+            solution[0] = String.valueOf(tailleSolution);
+            solution[1] = String.valueOf(indiceSolution);
+            solution[2] = texte.substring(indiceSolution,indiceSolution+tailleSolution);
+        }
         return(solution);
     }
 
-    public String getMin(Map<String,Integer> sous_chaines){
+    public static String getMin(Map<String,Integer> sous_chaines){
         String solution = "";
         int min = Integer.MAX_VALUE;
         Set<String> keySet = sous_chaines.keySet();
