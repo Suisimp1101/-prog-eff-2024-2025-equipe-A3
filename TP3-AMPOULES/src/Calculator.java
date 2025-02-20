@@ -24,7 +24,7 @@ public class Calculator {
                     this.graphe.supprimerArete(arete);
                     continue;
                 }else{
-                    press[arete.getLampe()] += (3 - arete.getCouleur());
+                    switches[arete.getLampe()] += (3 - arete.getCouleur());
                 }
             }
         }
@@ -33,15 +33,15 @@ public class Calculator {
 
     public int singleSwitch(Arete a,Sommet s){ //s = sommet qui ne sera pas Null ? 
         if(a.contient(s)){
-            return (a.getCouleur() + switches[s.getNumero()]) % 3 //fait la somme du nombre de switchs fait sur l'interrupteur et de la couleur de la lampe et renvoie le tout modulo 3
+            return (a.getCouleur() + switches[s.getNumero()]) % 3; //fait la somme du nombre de switchs fait sur l'interrupteur et de la couleur de la lampe et renvoie le tout modulo 3
         }else{
             return -1;  //renvoie -1 en cas d'erreur
         }
     }
 
     public int twoSwitches(Arete a, Sommet s, Sommet t){
-        if(a.contient(s)) && a.contient(t){
-            return (a.getCouleur() + switches[s.getNumero()] + switches[t.getNumero()]) % 3 //fait la somme du nombre de switchs fait sur l'interrupteur et de la couleur de la lampe et renvoie le tout modulo 3
+        if(a.contient(s) && a.contient(t)){
+            return (a.getCouleur() + switches[s.getNumero()] + switches[t.getNumero()]) % 3; //fait la somme du nombre de switchs fait sur l'interrupteur et de la couleur de la lampe et renvoie le tout modulo 3
         }else{
             return -1;  //renvoie -1 en cas d'erreur
         }

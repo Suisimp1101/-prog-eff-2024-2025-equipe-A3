@@ -69,4 +69,8 @@ public class Arete{
     public boolean isNull(){
         return this.extremites[0]==null && this.extremites[1]==null;
     }
+
+    public boolean singleButton(){
+        return (this.extremites[0]==null && this.extremites[1]!=null)||(this.extremites[1]==null && this.extremites[0]!=null);
+    }
 }
