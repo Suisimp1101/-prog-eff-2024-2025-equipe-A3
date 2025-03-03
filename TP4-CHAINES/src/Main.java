@@ -6,12 +6,14 @@ public class Main {
         Parser parser = new Parser(sample);
         //affiche(parser);
         String[] solution = Calculator.findShortest(parser.getN(),parser.getSousChaines(),parser.getTexte());
-        if(solution[0].equals("")){
-            System.out.println("Impossible");
-        } else {
-            System.out.println(solution[0] + " " + solution[1]);
-            System.out.println(solution[2]);
+        System.out.println(solution[0] + " " + solution[1]);
+        int n = solution[2].length() / 80;
+        int r = solution[2].length() % 80;
+        for (int i = 0 ; i<n ; i++){
+            System.out.println(solution[2].substring(i*80,(i+1)*80));
         }
+        System.out.print(solution[2].substring(solution[2].length()-r));
+        System.out.println("#"); //Que dans secret1
     }
 
     public static void affiche(Parser p){

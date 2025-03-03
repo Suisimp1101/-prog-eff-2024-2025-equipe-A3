@@ -19,7 +19,7 @@ public class Parser {
             this.n = Integer.parseInt(bufferedReader.readLine()); // On initialise n avec le nombre présent à la première ligne du fichier
             this.sous_chaines = new HashMap<>(n);
 
-            for (int i = 0 ; i < n ; i++){
+            for (int i = 0 ; i < n ; i++){ //On remplit la Hashmap
                 String souschaine = bufferedReader.readLine();
                 while(souschaine.charAt(souschaine.length() - 1)!='#'){
                     souschaine += bufferedReader.readLine();
@@ -27,8 +27,12 @@ public class Parser {
                 sous_chaines.put((souschaine.substring(0, souschaine.length() - 1)), -1);
             }
 
-            String derniereLigne = bufferedReader.readLine();
-            this.texte = (derniereLigne.substring(0, derniereLigne.length() - 1));
+            String derniereLigne;
+            this.texte = "";
+            while((derniereLigne = bufferedReader.readLine()) != null){ //On remplit le texte
+                this.texte = texte.concat(derniereLigne);
+            }
+            this.texte = texte.substring(0, texte.length() - 1); //On enlève le # (Pas forcément nécessaire)
         } catch (IOException e) {
             System.out.println("Error reading file: " + e.getMessage());
         }

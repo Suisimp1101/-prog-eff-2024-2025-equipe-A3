@@ -12,7 +12,7 @@ GREEN='\033[0;32m'
 CYAN='\033[1;36m'
 
 # Exécution du programme avec les fichiers .in de test
-for InFiles in ../sample1/*.in
+for InFiles in ../secret1/*.in
 do
     FILEREF=${InFiles%.*} #../sample/sampleXX
     FILENAME=${FILEREF#../sample/} #sampleXX
