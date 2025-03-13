@@ -4,5 +4,4 @@ compile :
 	
 clean :
 	rm -rf bin
-	rm sample1/*.out
 	rm secret1/*.out

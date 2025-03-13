@@ -7,10 +7,10 @@ import java.util.Arrays;
 
 public class Parser {
 
-    private int n; // Nombre de disques au total
-    private int diminueCount; // Nombre de disques dont la taille diminue
-    private int[][] augmente; // Tableau des disques dont la taille augmente. disque = [taille_avant,taille_après]
-    private int[][] diminue; // Tableau des disques dont la taille diminue.
+    public int n; // Nombre de disques au total
+    public int diminueCount; // Nombre de disques dont la taille diminue
+    public int[][] augmente; // Tableau des disques dont la taille augmente. disque = [taille_avant,taille_après]
+    public int[][] diminue; // Tableau des disques dont la taille diminue.
 
     public Parser(String fic){
         String filePath = fic;
