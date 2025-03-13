@@ -14,7 +14,12 @@
 
 [énoncé du problème](TP3-AMPOULES/enonce.md)
 
-## Séance 4
+## Séances 4 et 5
 
 [énoncés des problèmes](TP4-CHAINES/enonce.md)
+
+
+## Séance 6
+
+[énoncés du problème](TP5-SWAP/enonce.md)
 
