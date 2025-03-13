@@ -74,16 +74,16 @@ la sortie attendue est
 
 ##### Modalités de rendu
 
-Vous devez faire un _commit_ en fin de séance, que vous pourrez
-compléter ensuite jusqu'à l'avant-veille de la séance suivante (*ie*
-mardi soir pour le groupe A, mercredi soir pour le groupe B).
+Vous devez faire un _commit_ en fin de séance **sur la branche main**,
+que vous pourrez compléter ensuite jusqu'à l'avant-veille de la séance
+suivante (*ie* mardi soir pour le groupe A, mercredi soir pour le groupe
+B).
 
 Votre soumission doit inclure, dans le répertoire `TP5-SWAP`, un script
 `test.sh` dont l'exécution :
 - compile les fichiers sources (si nécessaire),
-- exécute votre programme sur chaque fichier `sample/*.in`, et crée le
-  fichier `sample/*.out` correspondant,
+- exécute votre programme sur chaque fichier `sample/*.in`, crée le
+  fichier `sample/*.out` correspondant, et affiche le temps d'exécution,
 - vérifie que chaque fichier `sample/*.out` produit est identique au
-  fichier `sample/*.ans` fourni, et affiche un message adapté (de
-  longueur **raisonnable** en cas d'échec).
+  fichier `sample/*.ans` fourni, et affiche un message adapté.
 
