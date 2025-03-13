@@ -19,11 +19,11 @@ for InFiles in ../sample/*.in
 do
     FILEREF=${InFiles%.*} #../sample/sampleXX
     FILENAME=${FILEREF#../sample/} #sampleXX
+    NB_TEST+=1
     echo -e "Test actuel : ${CYAN}$FILENAME${WHITE}"
-    java src.Main $InFiles >| $FILENAME.out # Exécution du programme sur un fichier .in
+    time java src.Main $InFiles >| $FILENAME.out # Exécution du programme sur un fichier .in
     diff $FILEREF.ans $FILENAME.out > /dev/null # Comparaison du fichier .out et du fichier .ans (et n'affiche rien)
     # Vérification de la valeur de retour de diff, et affiche la réussite ou non du test en fonction
-    NB_TEST+=1
     if [[ $? == 0 ]]
     then
         echo -e "Le test ${CYAN}$FILENAME${WHITE} est ${GREEN}réussi${WHITE}."
