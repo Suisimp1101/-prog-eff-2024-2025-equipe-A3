@@ -7,6 +7,7 @@ public class Main {
         //System.out.println(p.toString());
         p.mergeDecreaseList(p.diminue);
         p.mergeIncreaseList(p.augmente);
+        //System.out.println(p.toString());
         int res = Calculator.formatcalcul( p.n - p.diminueCount  , p.augmente,p.diminueCount , p.diminue);
         System.out.println(res);
     }

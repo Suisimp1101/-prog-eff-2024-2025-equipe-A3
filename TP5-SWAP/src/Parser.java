@@ -77,9 +77,9 @@ public class Parser {
     public void mergeDecreaseList(int[][] matrix){
         Arrays.sort(matrix, (a, b) -> {
             if (a[1] != b[1]) {
-                return Integer.compare(a[1], b[1]); // Tri croissant sur le premier élément
+                return Integer.compare(b[1], a[1]); // Tri décroissant sur le deuxième élément
             } else {
-                return Integer.compare(b[0], a[0]); // Tri décroissant sur le deuxième élément
+                return Integer.compare(a[0], b[0]); // Tri croissant sur premier élément
             }
         });
     }
