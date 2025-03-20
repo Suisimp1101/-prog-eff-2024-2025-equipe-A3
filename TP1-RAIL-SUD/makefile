@@ -4,4 +4,3 @@ compile :
 	
 clean :
 	rm -rf bin
-	rm sample/*.out

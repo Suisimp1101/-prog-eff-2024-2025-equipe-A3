@@ -4,54 +4,44 @@ import java.io.FileReader;
 import java.io.IOException;
 
 public class Parser {
-
-    private int n; // nb de lampe
-    private int b; // nb de bouton
-    private Graphe graphe;
-
+    int n;
+    int k;
+    Rail[] rails;
+    
     public Parser(String fic){
         String filePath = fic;
         try (FileReader fileReader = new FileReader(filePath);
              BufferedReader bufferedReader = new BufferedReader(fileReader)) {
-            String [] split = bufferedReader.readLine().split(" ");
-            this.n = Integer.parseInt(split[0]);
-            this.b = Integer.parseInt(split[1]);
-
-            int[] couleurLampes = convertRGB(bufferedReader.readLine());
-            graphe = new Graphe(b,n,couleurLampes);
-            for (int i = 0 ; i < b ; i++){
-                String[] line = bufferedReader.readLine().split(" ");
-                Sommet tmp = graphe.insererSommet(i);
-                for(int j = 0; j< Integer.parseInt(line[0]); j++){
-                    int tmpLampe = Integer.parseInt(line[j]);
-                    graphe.insererArete(tmpLampe,tmp  );
+                this.n = Integer.parseInt(bufferedReader.readLine());
+                this.k = Integer.parseInt(bufferedReader.readLine());
+                this.rails = new Rail[k];
+                for(int i=0;i<k;i++){
+                    rails[i] = convertStringToRail(bufferedReader.readLine(),i);
                 }
-            }
         } catch (IOException e) {
             System.out.println("Error reading file: " + e.getMessage());
         }
     }
 
-    private int[] convertRGB ( String lampes){
-        int[] couleurLampes = new int[n];
-        for (int i = 0 ; i < n ; i++){
-            switch (lampes.charAt(i)){
-                case 'R' : couleurLampes[i] = 0; break;
-                case 'G' : couleurLampes[i] = 1; break;
-                default: couleurLampes[i] = 2; break;
-            }
+    public int getN(){
+        return this.n;
+    }
+
+    public int getK(){
+        return this.k;
+    }
+
+    public Rail[] getRails(){
+        return this.rails;
+    }
+
+    public Rail convertStringToRail(String line,int num){
+        int i = 0;
+        while(line.charAt(i)!=' '){
+            i++; //Sert à trouver l'espace
         }
-        return couleurLampes;
-    }
-
-    public int getB() {
-        return b;
-    }
-
-    public int getN() {
-        return n;
-    }
-    public Graphe getGraphe(){
-        return graphe;
+        int distance = Integer.parseInt(line.substring(0,i));
+        int prix = Integer.parseInt(line.substring(i+1,line.length()));
+        return new Rail(num, distance, prix);
     }
 }
