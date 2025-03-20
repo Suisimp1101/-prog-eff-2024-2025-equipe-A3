@@ -18,8 +18,11 @@
 
 [énoncés des problèmes](TP4-CHAINES/enonce.md)
 
-
 ## Séance 6
 
-[énoncés du problème](TP5-SWAP/enonce.md)
+[énoncé du problème](TP5-SWAP/enonce.md)
+
+## Séance 7 
+
+[énoncé du problème](TP6-PONT/enonce.md)
 
