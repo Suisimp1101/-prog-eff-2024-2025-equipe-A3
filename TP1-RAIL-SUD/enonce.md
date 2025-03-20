@@ -80,7 +80,7 @@ Par exemple, le deuxième exemple ci-dessus sera présenté comme cela :
 10 10
 ```
 
-Bornes sur les paramètres : 1≤`n`≤10^5, 1≤`k`≤10^4, et pour tout `i`, 1≤`li`≤10^4, 1≤`pi`≤10^3.
+**Bornes sur les paramètres : 1≤`n`≤10^5, 1≤`k`≤10^4, et pour tout `i`, 1≤`li`≤10^4, 1≤`pi`≤10^3.**
 
 #### Format de sortie
 
