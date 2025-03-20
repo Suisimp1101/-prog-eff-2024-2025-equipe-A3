@@ -7,81 +7,24 @@ import java.util.Arrays;
 
 public class Parser {
 
-    public int n; // Nombre de disques au total
-    public int diminueCount; // Nombre de disques dont la taille diminue
-    public int[][] augmente; // Tableau des disques dont la taille augmente. disque = [taille_avant,taille_après]
-    public int[][] diminue; // Tableau des disques dont la taille diminue.
+    public int n; // Nombre de randonneurs au total
+    public int c; // Nombre de de randonneurs max sur le pont
+    public int[] randonneurs; // Tableau avec la vitesse du randonneurs i
+
 
     public Parser(String fic){
         String filePath = fic;
         try (FileReader fileReader = new FileReader(filePath); BufferedReader bufferedReader = new BufferedReader(fileReader)) {
-            
-            this.n = Integer.parseInt(bufferedReader.readLine()); // On initialise n avec le nombre présent à la première ligne du fichier
-            int[][] allDisks = new int[n][2];
-
+            String [] split = bufferedReader.readLine().split(" ");
+            this.n = Integer.parseInt(split[0]);
+            this.c = Integer.parseInt(split[1]);
+            randonneurs = new int[n];
+            String[] line = bufferedReader.readLine().split(" ");
             for (int i = 0 ; i < n ; i++){
-                String[] line = bufferedReader.readLine().split(" ");
-                if(Integer.parseInt(line[0])>Integer.parseInt(line[1])){
-                    diminueCount++;
-                }
-                allDisks[i][0] = Integer.parseInt(line[0]);
-                allDisks[i][1] = Integer.parseInt(line[1]);
+                randonneurs[i] = Integer.parseInt(line[i]);
             }
-            this.diminue = new int[diminueCount][2];
-            this.augmente = new int[n-diminueCount][2];
-
-            int temp_d = 0;
-            int temp_a = 0;
-
-            for(int[] disk : allDisks){
-                if(disk[0]>disk[1]){
-                    diminue[temp_d] = disk;
-                    temp_d ++;
-                }else{
-                    augmente[temp_a] = disk;
-                    temp_a ++;
-                }
-            }
-
         } catch (IOException e) {
             System.out.println("Error reading file: " + e.getMessage());
         }
     }
-
-    public int getN(){
-        return this.n;
-    }
-
-    public String[] to_string_arr(int[][] arr){
-        String[] result = new String[arr.length];
-        for(int i=0;i<arr.length;i++){
-            result[i] = java.util.Arrays.toString(arr[i]);
-        }
-        return result;
-    }
-
-    public String toString(){
-        return ("n : "+this.n+"\nAugmentent :\n"+java.util.Arrays.toString(to_string_arr(augmente))+"\nDiminiuent :\n"+java.util.Arrays.toString(to_string_arr(diminue)));
-    }
-
-    public void mergeIncreaseList(int[][] matrix){
-        // Tri avec Comparator combiné
-        Arrays.sort(matrix, (a, b) -> {
-            if (a[0] != b[0]) {
-                return Integer.compare(a[0], b[0]); // Tri croissant sur le premier élément
-            } else {
-                return Integer.compare(b[1], a[1]); // Tri décroissant sur le deuxième élément
-            }
-        });
-    }
-    public void mergeDecreaseList(int[][] matrix){
-        Arrays.sort(matrix, (a, b) -> {
-            if (a[1] != b[1]) {
-                return Integer.compare(b[1], a[1]); // Tri décroissant sur le deuxième élément
-            } else {
-                return Integer.compare(a[0], b[0]); // Tri croissant sur premier élément
-            }
-        });
-    }
-
 }
