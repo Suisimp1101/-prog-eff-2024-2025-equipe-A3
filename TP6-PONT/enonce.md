@@ -34,7 +34,7 @@ Les instances sont fournies dans des fichiers au format suivant :
   c'est-à-dire le nombre maximal de randonneurs qui peuvent traverser en
   même temps (2 ≤ `c` ≤ 10^4);
 
-- une deuxième ligne contenant `n` entiers` `t1`, ..., `tn`, où `ti`
+- une deuxième ligne contenant `n` entiers `t1`, ..., `tn`, où `ti`
   indique le temps dont le `i`-ème randonneur a besoin pour traverser 
   (1 ≤ `ti` ≤ 10^9 pour tout `i`).
 
