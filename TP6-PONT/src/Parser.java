@@ -27,4 +27,10 @@ public class Parser {
             System.out.println("Error reading file: " + e.getMessage());
         }
     }
+    public void printParser(){
+        System.out.println("Nombre de randonneurs : " + n + " Nombre max randonneurs sur le pont : " + c);
+        System.out.println("Tableau randonneurs : ");
+        System.out.println(Arrays.toString(randonneurs));
+
+    }
 }
