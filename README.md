@@ -24,5 +24,10 @@
 
 ## Séance 7 
 
-[énoncé du problème](TP6-PONT/enonce.md)
+[énoncé du problème (groupe A)](TP6-PONT/enonce.md)
+et du [problème alternatif (groupe B)] (TP6b-EQUILIBRE/enonce.md)
+
+## Séance 8
+
+[énoncé du problème](TP7-EQUIPES/enonce.md)
 
