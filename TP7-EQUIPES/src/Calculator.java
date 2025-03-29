@@ -2,16 +2,51 @@ package src;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 public class Calculator {
 
-    public Parser p;
-
-    public Calculator(Parser p){
-        this.p = p;
+    public  static int minCostMessages(int[] distToReferee, int[]distFromReferee , int nbTeam){
+        int[] tab = new int[distToReferee.length];
+        for (int i = 0; i < tab.length; i++) {
+            tab[i] = distToReferee[i]+distFromReferee[i];
+        }
+        Arrays.sort(tab);
+        List<Integer>[] tableau = new ArrayList[nbTeam];
+        for (int i = 0; i < tableau.length; i++) {
+            tableau[i] = new ArrayList<>();
+        }
+        for (int i = tab.length - 1; i >= 0; i--) {
+            int smallestTeam = findSmallestTeam(tableau);
+            tableau[smallestTeam].add(tab[i]);
+        }
+        int min = 0;
+        for (int i = 0; i < tableau.length; i++) {
+            for (int j = 0; j < tableau[i].size(); j++) {
+                if(tableau[i].size() != 1){
+                    min += tableau[i].get(j) * (tableau[i].size()-1);
+                }
+            }
+        }
+        return min;
+    }
+    public static int findSmallestTeam(List<Integer>[] tableau) {
+        int indMin = 0;
+        int min = Integer.MAX_VALUE;
+        for (int i = 0; i < tableau.length; i++) {
+            int acutal = 0;
+            for (int j = 0; j < tableau[i].size(); j++) {
+                acutal += tableau[i].get(j);
+            }
+            if (acutal < min) {
+                indMin = i;
+                min = acutal;
+            }
+        }
+        return indMin;
     }
 
-    public int[] dijkstra(int[][] adjacence, int depart){
+    public static int[] dijkstra(int[][] adjacence, int depart, Parser p){
         
         int[] distances = new int[p.nbSommets]; // On stocke les distances dans un tableau d'entiers
         ArrayList<Integer> non_marques = new ArrayList<>(); // Les sommets non marques sont dans une Arraylist que l'on videra au fur et à mesure
@@ -78,7 +113,7 @@ public class Calculator {
      * @param arr le tableau de tableaux que l'on veut afficher 
      * @return un tableau de chaines de caractères qui pourra être affiché avec Arrays.toString(tableau)     
      */
-    public String[] to_string_arr(int[][] arr){
+    public static String[] to_string_arr(int[][] arr){
         String[] result = new String[arr.length];
         for(int i=0;i<arr.length;i++){
             result[i] = java.util.Arrays.toString(arr[i])+"\n";
