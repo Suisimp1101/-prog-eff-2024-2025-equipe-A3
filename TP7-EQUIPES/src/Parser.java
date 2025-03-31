@@ -33,7 +33,7 @@ public class Parser {
 
     private void initMatrix() {
         for(int i = 0; i < nbSommets; i++) {
-            Arrays.fill(matrix[i], -1);
+            Arrays.fill(matrix[i], Integer.MAX_VALUE);
         }
         for(int i = 0; i < nbSommets; i++) {
             matrix[i][i] = 0;

@@ -2,50 +2,105 @@ package src;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
+import java.util.PriorityQueue;
 
 public class Calculator {
 
-    public  static int minCostMessages(int[] distToReferee, int[]distFromReferee , int nbTeam){
+    /**
+     * Calcule le coût minimum des messages à envoyer entre les équipes.
+     * 
+     * @param distToReferee Un tableau contenant les distances des équipes à l'arbitre.
+     * @param distFromReferee Un tableau contenant les distances des équipes depuis l'arbitre.
+     * @param nbTeam Le nombre d'équipes disponibles.
+     * @param p L'instance de la classe Parser contenant des informations sur le problème.
+     * @return Le coût minimum total des communications entre les équipes.
+     */
+    public  static int minCostMessages(int[] distToReferee, int[]distFromReferee , int nbTeam, Parser p){
         int[] tab = new int[distToReferee.length];
         for (int i = 0; i < tab.length; i++) {
             tab[i] = distToReferee[i]+distFromReferee[i];
         }
+        //System.out.println("Tableau des totaux :"+Arrays.toString(tab));
         Arrays.sort(tab);
-        List<Integer>[] tableau = new ArrayList[nbTeam];
-        for (int i = 0; i < tableau.length; i++) {
-            tableau[i] = new ArrayList<>();
+        //System.out.println("Tableau des totaux trié :"+Arrays.toString(tab));
+        int totalSum = Arrays.stream(tab).sum();
+        PriorityQueue<List<Integer>> teams = new PriorityQueue<>(Comparator.comparingInt(Calculator::totalCost));
+        for (int i = 0; i < nbTeam; i++) {
+            teams.add(new ArrayList<>());
         }
-        for (int i = tab.length - 1; i >= 0; i--) {
-            int smallestTeam = findSmallestTeam(tableau);
-            tableau[smallestTeam].add(tab[i]);
+        for (int i = tab.length-1; i > 0; i--) {
+            int currentCost = tab[i];
+            totalSum -= currentCost;
+            // Si le coût est supérieur à la somme des autres et qu'il reste des équipes vides, on le met seul dans une équipe
+            if (currentCost > totalSum - currentCost && nbTeam > 1) {
+                List<Integer> soloTeam = teams.poll();
+                soloTeam.add(currentCost);
+                teams.add(soloTeam);
+                nbTeam--;
+                //System.out.println("Equipe solo : "+soloTeam.toString());
+            } else {
+                List<Integer> team = teams.poll();
+                if(team.size()==0){
+                    nbTeam --;
+                }
+                team.add(currentCost);
+                teams.add(team);
+                //System.out.println("Equipe : "+team.toString());
+            }
         }
         int min = 0;
-        for (int i = 0; i < tableau.length; i++) {
-            for (int j = 0; j < tableau[i].size(); j++) {
-                if(tableau[i].size() != 1){
-                    min += tableau[i].get(j) * (tableau[i].size()-1);
-                }
-            }
+        for (List<Integer> team : teams) {
+            min += finalCost(team);
         }
         return min;
     }
-    public static int findSmallestTeam(List<Integer>[] tableau) {
-        int indMin = 0;
-        int min = Integer.MAX_VALUE;
-        for (int i = 0; i < tableau.length; i++) {
-            int acutal = 0;
-            for (int j = 0; j < tableau[i].size(); j++) {
-                acutal += tableau[i].get(j);
-            }
-            if (acutal < min) {
-                indMin = i;
-                min = acutal;
+
+    /**
+     * Calcule le coût total des communications d'une équipe.
+     * Le coût est calculé en fonction du nombre d'éléments dans l'équipe, chaque joueur communique avec tous les autres.
+     * 
+     * @param team La liste des joueurs d'une équipe.
+     * @return Le coût total des communications pour l'équipe.
+     */
+    public static int finalCost(List<Integer> team) {
+        int totalCost = 0;
+        if (team.size() > 1) {
+            for (Integer player : team) {
+                totalCost += player * (team.size() - 1);
             }
         }
-        return indMin;
+        return totalCost;
     }
 
+    /**
+     * Calcule la "priorité" d'entrée d'une équipe en fonction du coût total de ses communications.
+     * Cette méthode est utilisée par la structure PriorityQueue pour trier les équipes selon leur coût.
+     * 
+     * @param team La liste des joueurs d'une équipe.
+     * @return Le coût total des communications pour l'équipe, qui sera utilisé pour la comparaison dans la PriorityQueue.
+     */
+    public static int totalCost(List<Integer> team) {
+        int totalCost = 0;
+        if (team.size() > 1) {
+            for (Integer player : team) {
+                totalCost += player * (team.size() - 1);
+            }
+        }else if (team.size() == 1) { // permet de distinguer entre elles les équipas à élément unique
+            totalCost = team.get(0);
+        }
+        return totalCost;
+    }
+
+    /**
+     * Effectue l'algorithme de Dijkstra pour calculer les distances les plus courtes depuis un sommet donné dans un graphe.
+     * 
+     * @param adjacence La matrice d'adjacence représentant le graphe. Les poids des arêtes sont les distances entre les sommets.
+     * @param depart Le sommet de départ à partir duquel les distances sont calculées.
+     * @param p L'instance de la classe Parser contenant des informations sur le problème, comme le nombre de sommets.
+     * @return Un tableau des distances les plus courtes entre le sommet de départ et les autres sommets. Ici, il est tronqué pour n'avoir que les sommets qui contiennent des joueurs.
+     */
     public static int[] dijkstra(int[][] adjacence, int depart, Parser p){
         
         int[] distances = new int[p.nbSommets]; // On stocke les distances dans un tableau d'entiers
@@ -83,13 +138,15 @@ public class Calculator {
 
             // Pour chaque sommet non marqué
             for (int voisin : non_marques) {
-                if(distances[sommetPoidsMin] + adjacence[sommetPoidsMin][voisin] < distances[voisin] && adjacence[sommetPoidsMin][voisin] != -1){
+                if (adjacence[sommetPoidsMin][voisin] != Integer.MAX_VALUE && distances[sommetPoidsMin] != Integer.MAX_VALUE &&
+                    distances[sommetPoidsMin] + adjacence[sommetPoidsMin][voisin] < distances[voisin]) {
+
                     distances[voisin] = distances[sommetPoidsMin] + adjacence[sommetPoidsMin][voisin];
                 }
             }
         }
 
-        return distances;
+        return Arrays.copyOfRange(distances, 0, p.nbJoueurs+1); // On renvoie uniquement les distances aux n premiers sommets (ceux où sont les joueurs)
     }
 
     /**
@@ -99,7 +156,7 @@ public class Calculator {
      * @param adjacence la matrice initiale
      * @return la matrice "symétrique"
      */
-    public int[][] symetrique(int[][] adjacence){
+    public static int[][] symetrique(int[][] adjacence){
         int[][] result = new int[adjacence.length][adjacence.length];
         for(int i=0;i<adjacence.length;i++){
             for(int j=0;j<adjacence.length;j++){
