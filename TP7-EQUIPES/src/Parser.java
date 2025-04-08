@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.util.Arrays;
 
 public class Parser {
-    public int[][] matrix;
+    public long[][] matrix;
     public int nbSommets, nbJoueurs, nbEquipes, nbArcs;
 
     public Parser(String filename) {
@@ -17,7 +17,7 @@ public class Parser {
             nbJoueurs = Integer.parseInt(split[1]);
             nbEquipes = Integer.parseInt(split[2]);
             nbArcs = Integer.parseInt(split[3]);
-            matrix = new int[nbSommets][nbSommets];
+            matrix = new long[nbSommets][nbSommets];
             initMatrix();
             for(int i = 0; i < nbArcs; i++) {
                 split = bufferedReader.readLine().split(" ");
@@ -40,10 +40,17 @@ public class Parser {
         }
     }
 
-    private void printMatrix(int[][] tab) {
+    private void printMatrix(long[][] tab) {
+        System.out.print("[");
         for(int i = 0; i < tab.length; i++) {
-            System.out.println(Arrays.toString(tab[i]));
+            System.out.print("[");
+            for(int j = 0; j < tab[i].length-1; j++) {
+                if (tab[i][j] == Integer.MAX_VALUE) System.out.print("+, ");
+                else System.out.print(tab[i][j] + ", ");
+            }
+            System.out.println(tab[i][tab[i].length - 1] + "]");
         }
+        System.out.println("]");
     }
 
     public void printParser() {
