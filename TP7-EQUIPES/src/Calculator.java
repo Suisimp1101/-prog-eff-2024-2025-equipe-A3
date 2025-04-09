@@ -152,6 +152,8 @@ public class Calculator {
             long x = values[i-1][k] + finalCost(Arrays.copyOfRange(tab, k+1, j+1));
             if(minimum > x) {
                 minimum = x;
+            } else {
+                return minimum;
             }
         }
         return minimum;
