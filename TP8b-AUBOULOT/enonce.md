@@ -30,7 +30,7 @@ de tâches réalisée par Camille dans une journée.
 ##### Exemples:
 
 Si Camille fait: ABBCABCCCDC
-la réponse est:  BB 2
+la réponse est:  D 1
 
 Si Camille fait: AABAABB
 la réponse est: BA 2
