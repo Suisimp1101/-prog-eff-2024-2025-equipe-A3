@@ -14,7 +14,7 @@ A etc.
 Chaque soir, Camille se pose la question suivante: quelle est la plus
 petite séquence d'actions exécutée une unique fois durant la journée ?
 
-Votre mission ? Aider Camile !
+Votre mission ? Aider Camille !
 Et si il y a plusieurs plus petites séquences, on retournera celle qui
 apparaît en premier.
 
