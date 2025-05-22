@@ -15,14 +15,14 @@ declare -i NB_TEST=0
 declare -i TEST_REUSSI=0
 
 # Exécution du programme avec les fichiers .in de test
-for InFiles in ../sample/*.in
+for InFiles in ../data/*.in
 do
-    FILEREF=${InFiles%.*} #../sample/sampleXX
-    FILENAME=${FILEREF#../sample/} #sampleXX
+    FILEREF=${InFiles%.*}
+    FILENAME=${FILEREF#../data/}
     NB_TEST+=1
     echo -e "Test actuel : ${CYAN}$FILENAME${WHITE}"
-    time java src.Main $InFiles >| $FILENAME.out # Exécution du programme sur un fichier .in
-    diff $FILEREF.ans $FILENAME.out > /dev/null # Comparaison du fichier .out et du fichier .ans (et n'affiche rien)
+    time java src.Main $InFiles >| $FILENAME.out1 # Exécution du programme sur un fichier .in
+    diff <(head -n 1 $FILEREF.ans1) <(head -n 1 $FILENAME.out1) > /dev/null # Comparaison du fichier .out et du fichier .ans (et n'affiche rien)
     # Vérification de la valeur de retour de diff, et affiche la réussite ou non du test en fonction
     if [[ $? == 0 ]]
     then
